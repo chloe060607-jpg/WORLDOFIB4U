@@ -11,7 +11,6 @@ body {
   min-height:100vh;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   font-family:'Courier New', monospace;
-  gap:14px;
 }
 
 /* Container matches image aspect ratio: 735 x 469 */
@@ -82,11 +81,6 @@ body {
 @keyframes spin { to { transform:rotate(360deg); } }
 .playing .reel { animation:spin 2s linear infinite; }
 
-.time {
-  font-size:13px; letter-spacing:3px;
-  color:#b8ab8e;
-  text-shadow:0 1px 3px rgba(0,0,0,.6);
-}
 </style>
 </head>
 <body>
@@ -97,20 +91,12 @@ body {
   <div class="tape-img"></div>
 </div>
 
-<div class="time" id="time">00:00 / 00:00</div>
 
 <audio id="player" src="tape1-audio.mp3" preload="metadata"></audio>
 
 <script>
 const tape = document.getElementById('tape');
 const player = document.getElementById('player');
-const timeEl = document.getElementById('time');
-
-function fmt(s) {
-  if (!isFinite(s)) return '00:00';
-  const m = Math.floor(s / 60), sec = Math.floor(s % 60);
-  return String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
-}
 
 tape.addEventListener('click', () => {
   if (player.paused) { player.play(); } else { player.pause(); }
@@ -119,12 +105,6 @@ tape.addEventListener('click', () => {
 player.addEventListener('play',  () => tape.classList.add('playing'));
 player.addEventListener('pause', () => tape.classList.remove('playing'));
 player.addEventListener('ended', () => tape.classList.remove('playing'));
-
-function updateTime() {
-  timeEl.textContent = fmt(player.currentTime) + ' / ' + fmt(player.duration);
-}
-player.addEventListener('timeupdate', updateTime);
-player.addEventListener('loadedmetadata', updateTime);
 </script>
 </body>
 </html>
