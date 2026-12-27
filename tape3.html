@@ -92,7 +92,7 @@ body {
 </div>
 
 
-<audio id="player" src="tape3-audio.mp3" preload="metadata"></audio>
+<audio id="player" src="tape3-audio.m4a" preload="auto"></audio>
 
 <script>
 const tape = document.getElementById('tape');
@@ -105,6 +105,16 @@ tape.addEventListener('click', () => {
 player.addEventListener('play',  () => tape.classList.add('playing'));
 player.addEventListener('pause', () => tape.classList.remove('playing'));
 player.addEventListener('ended', () => tape.classList.remove('playing'));
+
+/* Safety net: if playback freezes while it should be playing, nudge it on */
+let lastT = -1, stuck = 0;
+setInterval(() => {
+  if (player.paused || player.ended) { stuck = 0; lastT = player.currentTime; return; }
+  if (Math.abs(player.currentTime - lastT) < 0.05) {
+    if (++stuck >= 2) { player.currentTime = player.currentTime + 0.05; player.play().catch(()=>{}); stuck = 0; }
+  } else { stuck = 0; }
+  lastT = player.currentTime;
+}, 1000);
 </script>
 </body>
 </html>
